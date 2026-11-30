@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { references } from '@/lib/references';
+import { pageMetadata } from '@/lib/seo';
 
 export default async function Projects() {
   const t = await getTranslations('projects');
@@ -88,8 +89,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'projects' });
 
-  return {
+  return pageMetadata({
     title: t('metadataTitle'),
     description: t('metadataDescription'),
-  };
+    pathname: '/projects',
+    locale: params.locale,
+  });
 }

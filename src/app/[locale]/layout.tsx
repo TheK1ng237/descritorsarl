@@ -8,6 +8,7 @@ import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { BASE_URL, SOCIAL_IMAGE } from '@/lib/seo';
 import '../globals.css';
 
 const aveton = localFont({
@@ -35,9 +36,11 @@ export async function generateMetadata({
   const title = t('title');
   const description = t('description');
   const isFr = params.locale === 'fr';
+  const url = `${BASE_URL}/${params.locale}`;
+  const image = `${BASE_URL}${SOCIAL_IMAGE}`;
 
   return {
-    metadataBase: new URL('http://localhost:3000'),
+    metadataBase: new URL(BASE_URL),
     title: {
       default: title,
       template: '%s — Descriptor SARL',
@@ -45,8 +48,8 @@ export async function generateMetadata({
     description,
     applicationName: 'Descriptor SARL',
     alternates: {
-      canonical: `/${params.locale}`,
-      languages: { fr: '/fr', en: '/en' },
+      canonical: url,
+      languages: { fr: `${BASE_URL}/fr`, en: `${BASE_URL}/en` },
     },
     openGraph: {
       type: 'website',
@@ -54,9 +57,15 @@ export async function generateMetadata({
       title,
       description,
       locale: isFr ? 'fr_FR' : 'en_US',
-      url: `/${params.locale}`,
+      url,
+      images: [{ url: image, alt: 'Descriptor SARL' }],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [{ url: image, alt: 'Descriptor SARL' }],
+    },
     robots: { index: true, follow: true },
   };
 }
@@ -73,10 +82,42 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const a11y = await getTranslations('accessibility');
+  const metadata = await getTranslations('metadata');
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Descriptor SARL',
+        url: `${BASE_URL}/${locale}`,
+        logo: `${BASE_URL}/images/logo-descriptor.png`,
+        description: metadata('description'),
+        email: 'contact@descriptor-sarl.com',
+        telephone: '+237674055596',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Douala',
+          addressCountry: 'CM',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        name: 'Descriptor SARL',
+        url: BASE_URL,
+        inLanguage: locale,
+      },
+    ],
+  };
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${aveton.variable} ${ragick.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             <a href="#contenu" className="sr-only-focusable fixed left-4 top-4 z-[100] rounded-field bg-primary px-4 py-2 text-sm font-semibold text-white">

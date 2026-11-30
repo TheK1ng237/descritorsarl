@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ChevronRight } from 'lucide-react';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
+import { pageMetadata } from '@/lib/seo';
 
 export default async function About() {
   const t = await getTranslations('about');
@@ -102,8 +103,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'about' });
 
-  return {
+  return pageMetadata({
     title: t('metadataTitle'),
     description: t('metadataDescription'),
-  };
+    pathname: '/about',
+    locale: params.locale,
+  });
 }

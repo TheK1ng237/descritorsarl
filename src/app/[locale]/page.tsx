@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import { ClientCarousel } from '@/components/site/ClientCarousel';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { references } from '@/lib/references';
+import { pageMetadata } from '@/lib/seo';
 
 const departments = [
   { key: 'web', src: '/images/developpement-web.jpg' },
@@ -159,8 +160,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'home' });
 
-  return {
+  return pageMetadata({
     title: t('metadataTitle'),
     description: t('metadataDescription'),
-  };
+    pathname: '/',
+    locale: params.locale,
+  });
 }

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { Reference } from '@/lib/references';
 import { IllustrativePhoto } from './IllustrativePhoto';
@@ -23,8 +23,32 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
   const t = useTranslations('carousel');
   const projectT = useTranslations('projects');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
   const reference = references[activeIndex];
   const image = referenceImages[activeIndex];
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePlayback = () => setIsPlaying(!motionPreference.matches);
+
+    updatePlayback();
+    motionPreference.addEventListener('change', updatePlayback);
+
+    return () => motionPreference.removeEventListener('change', updatePlayback);
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying || isHovered || references.length < 2) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % references.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isHovered, isPlaying, references.length]);
 
   if (!reference || !image) {
     return null;
@@ -42,6 +66,8 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
       className="section border-y border-line bg-surface"
       aria-label={t('sectionLabel')}
       aria-roledescription={t('carousel')}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="shell">
         <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -89,6 +115,14 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
                 {String(references.length).padStart(2, '0')}
               </p>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((playing) => !playing)}
+                  className="rounded-field border border-line p-2.5 text-ink transition-colors hover:border-primary hover:text-primary"
+                  aria-label={isPlaying ? t('pauseAutoplay') : t('resumeAutoplay')}
+                >
+                  {isPlaying ? <Pause size={19} /> : <Play size={19} />}
+                </button>
                 <button
                   type="button"
                   onClick={showPrevious}

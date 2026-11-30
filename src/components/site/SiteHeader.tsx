@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -13,10 +13,16 @@ export function SiteHeader() {
   const a11y = useTranslations('accessibility');
   const locale = useLocale();
   const pathname = usePathname();
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const isLightTheme = !mounted || resolvedTheme !== 'dark';
   const nextLocale = locale === 'fr' ? 'en' : 'fr';
   const localeLabel = locale === 'fr' ? 'EN' : 'FR';
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const links = [
     { href: '/', label: t('home') },
@@ -72,12 +78,12 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            onClick={() => setTheme(isLightTheme ? 'dark' : 'light')}
             className="rounded-field p-2 text-ink-muted transition-colors hover:bg-surface hover:text-ink"
-            aria-label={theme === 'light' ? a11y('switchToDark') : a11y('switchToLight')}
-            title={theme === 'light' ? a11y('switchToDark') : a11y('switchToLight')}
+            aria-label={isLightTheme ? a11y('switchToDark') : a11y('switchToLight')}
+            title={isLightTheme ? a11y('switchToDark') : a11y('switchToLight')}
           >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+            {isLightTheme ? <Moon size={18} /> : <Sun size={18} />}
           </button>
           <Link href="/contact" className="btn btn-primary hidden sm:inline-flex">
             {cta('primary')}

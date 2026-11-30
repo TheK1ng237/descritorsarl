@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 
-export const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+export const BASE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://descriptor-sarl.com'
+).replace(/\/+$/, '');
+export const SOCIAL_IMAGE = '/images/equipe-developpeurs.jpg';
 
 export function pageMetadata({
   title,
@@ -12,16 +15,23 @@ export function pageMetadata({
   title: string;
   description: string;
   pathname: string;
-  locale: 'fr' | 'en';
+  locale: string;
   image?: string;
 }): Metadata {
+  const currentLocale = locale === 'en' ? 'en' : 'fr';
   const path = pathname === '/' ? '' : pathname;
-  const url = `${BASE_URL}/${locale}${path}`;
-  const other = locale === 'fr' ? 'en' : 'fr';
+  const url = `${BASE_URL}/${currentLocale}${path}`;
+  const other = currentLocale === 'fr' ? 'en' : 'fr';
+  const imageUrl = image
+    ? image.startsWith('http')
+      ? image
+      : `${BASE_URL}${image.startsWith('/') ? image : `/${image}`}`
+    : `${BASE_URL}${SOCIAL_IMAGE}`;
 
   return {
     title,
     description,
+    applicationName: 'Descriptor SARL',
     alternates: {
       canonical: url,
       languages: {
@@ -34,15 +44,15 @@ export function pageMetadata({
       description,
       url,
       type: 'website',
-      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
+      locale: currentLocale === 'fr' ? 'fr_FR' : 'en_US',
       alternateLocale: [other === 'fr' ? 'fr_FR' : 'en_US'],
-      images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined,
+      images: [{ url: imageUrl, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [{ url: imageUrl, alt: title }],
     },
     robots: { index: true, follow: true },
   };

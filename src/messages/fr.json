@@ -221,6 +221,8 @@
     "title": "Ils nous ont fait confiance.",
     "allReferences": "Toutes les références",
     "photoCaption": "Photo d’illustration · ne représente pas ce client",
+    "pauseAutoplay": "Mettre le défilement automatique en pause",
+    "resumeAutoplay": "Reprendre le défilement automatique",
     "previous": "Référence précédente",
     "next": "Référence suivante",
     "choose": "Choisir une référence",
