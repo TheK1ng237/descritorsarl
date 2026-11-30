@@ -1,0 +1,19 @@
+Illustrative photographs downloaded from Unsplash and stored locally.
+They are stock images, not photographs of Descriptor SARL staff, clients, or projects.
+
+Unsplash License: https://unsplash.com/license
+
+analyse-digitale.jpg: https://images.unsplash.com/photo-1460925895917-afdab827c52f
+atelier-numerique.jpg: https://images.unsplash.com/photo-1524758631624-e2822e304c36
+communication-1.jpg: https://images.unsplash.com/photo-1551650975-87deedd944c3
+communication-2.jpg: https://images.unsplash.com/photo-1611926653458-09294b3142bf
+developpement-web.jpg: https://images.unsplash.com/photo-1498050108023-c5249f4df085
+echange-professionnel.jpg: https://images.unsplash.com/photo-1600880292203-757bb62b4baf
+equipe-reunion.jpg: https://images.unsplash.com/photo-1552664730-d307ca884978
+equipe-developpeurs.jpg: https://images.unsplash.com/photo-1531482615713-2afd69097998
+espace-travail.jpg: https://images.unsplash.com/photo-1497366811353-6870744d04b2
+formation-distance.jpg: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+formation-presentiel.jpg: https://images.unsplash.com/photo-1509062522246-3755977927d7
+formation.jpg: https://images.unsplash.com/photo-1522202176988-66273c2fd55f
+hotel-illustration.jpg: https://images.unsplash.com/photo-1566073771259-6a8506099945
+reunion-equipe.jpg: https://images.unsplash.com/photo-1551836022-d5d88e9218df

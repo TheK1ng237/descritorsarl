@@ -1,0 +1,59 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Our Services",
+    "projects": "Projects",
+    "news": "News",
+    "contact": "Contact"
+  },
+  "cta": {
+    "primary": "Contact us",
+    "secondary": "Discover"
+  },
+  "home": {
+    "title": "Descriptor SARL",
+    "subtitle": "Web & digital marketing consulting agency"
+  },
+  "about": {
+    "title": "About us",
+    "content": "Descriptor SARL is a consulting agency specialised in web and digital marketing. We help our clients improve their online visibility and optimise their productivity processes through the integration of artificial intelligence."
+  },
+  "services": {
+    "title": "Our services",
+    "subtitle": "Solutions shaped around your digital needs",
+    "web": {
+      "title": "Web",
+      "content": "Creation of websites, web applications and custom solutions."
+    },
+    "social": {
+      "title": "Social media",
+      "content": "Communication strategies and management of your social media."
+    },
+    "ai": {
+      "title": "Artificial intelligence",
+      "content": "Integration of AI to automate your processes and optimise your results."
+    }
+  },
+  "projects": {
+    "title": "Our achievements",
+    "subtitle": "Projects carried out for our clients"
+  },
+  "news": {
+    "title": "News",
+    "subtitle": "Latest news and publications"
+  },
+  "contact": {
+    "title": "Contact us",
+    "primary": "Send the message",
+    "success": "Message sent successfully",
+    "error": "Error while sending"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "description": "Consultancy based in Douala. Web, digital communication, artificial intelligence and digital training.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "imageCredits": "Illustrative photos: Unsplash"
+  }
+}

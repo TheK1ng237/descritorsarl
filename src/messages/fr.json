@@ -1,0 +1,59 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Nos services",
+    "projects": "Réalisations",
+    "news": "Actualités",
+    "contact": "Contact"
+  },
+  "cta": {
+    "primary": "Contactez-nous",
+    "secondary": "Découvrir"
+  },
+  "home": {
+    "title": "Descriptor SARL",
+    "subtitle": "Agence-conseil en web et marketing digital"
+  },
+  "about": {
+    "title": "À propos de nous",
+    "content": "Descriptor SARL est une agence-conseil spécialisée dans les métiers du web et du marketing digital. Nous accompagnons nos clients à améliorer leur visibilité en ligne et à optimiser leurs processus de productivité grâce à l'intégration de l'intelligence artificielle."
+  },
+  "services": {
+    "title": "Nos services",
+    "subtitle": "Des solutions pensées pour vos besoins numériques",
+    "web": {
+      "title": "Web",
+      "content": "Création de sites web, applications web et solutions sur mesure."
+    },
+    "social": {
+      "title": "Réseaux sociaux",
+      "content": "Stratégies de communication et gestion de vos réseaux sociaux."
+    },
+    "ai": {
+      "title": "Intelligence artificielle",
+      "content": "Intégration de l'IA pour automatiser vos processus et optimiser vos résultats."
+    }
+  },
+  "projects": {
+    "title": "Nos réalisations",
+    "subtitle": "Projets menés pour nos clients"
+  },
+  "news": {
+    "title": "Actualités",
+    "subtitle": "Dernières nouvelles et publications"
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "primary": "Envoyer le message",
+    "success": "Message envoyé avec succès",
+    "error": "Erreur lors de l'envoi"
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "description": "Agence-conseil basée à Douala. Web, communication digitale, intelligence artificielle et formation numérique.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "imageCredits": "Photos d’illustration : Unsplash"
+  }
+}

@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Clair : blanc, surfaces très légèrement teintées, encre dense. */
+  :root {
+    --canvas: 255 255 255;
+    --surface: 245 248 250;
+    --line: 221 231 237;
+    --ink: 16 34 43;
+    --ink-muted: 84 104 116;
+    color-scheme: light;
+  }
+
+  /* Sombre : bleu-vert profond, surfaces en couches. Composition distincte,
+     pas une inversion du thème clair. */
+  .dark {
+    --canvas: 9 22 28;
+    --surface: 16 34 42;
+    --line: 36 61 70;
+    --ink: 233 243 246;
+    --ink-muted: 146 172 183;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    /* Trame de points discrète : motif de "grille de relevé", pas un blob. */
+    background-image: radial-gradient(circle at 1px 1px, rgb(var(--line)) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+    transition:
+      background-color 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      color 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-secondary), Georgia, serif;
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(2 136 162 / 0.85);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgb(2 136 162);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 lg:py-28;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  /* Étiquette de section : petite capitale monospace numérotée (01, 02…). */
+  .eyebrow {
+    @apply font-mono text-label uppercase text-primary dark:text-primary-light;
+  }
+
+  .h1 {
+    @apply font-display text-display text-ink;
+  }
+
+  .h2 {
+    @apply font-display text-h2 text-ink;
+  }
+
+  .h3 {
+    @apply font-display text-h3 text-ink;
+  }
+
+  .lead {
+    @apply max-w-prose text-lg leading-relaxed text-ink-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-field bg-primary px-6 py-3 text-sm font-semibold leading-none text-white transition-[background-color,transform] duration-200 ease-calm hover:bg-primary-dark active:translate-y-px disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-field border border-line bg-canvas px-6 py-3 text-sm font-semibold leading-none text-ink transition-colors duration-200 ease-calm hover:border-primary/50 hover:text-primary active:translate-y-px disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  /* Lien texte avec soulignement décalé, pour les appels secondaires. */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline decoration-primary/30 decoration-1 underline-offset-4 transition-colors hover:decoration-primary dark:text-primary-light;
+  }
+
+  /* Carte : un seul moyen de séparation (bordure). Pas d'ombre + bordure + fond. */
+  .card {
+    @apply rounded-card border border-line bg-canvas;
+  }
+
+  .card-interactive {
+    @apply transition-colors duration-200 ease-calm hover:border-primary/40 hover:bg-surface focus-within:border-primary/40;
+  }
+
+  .field {
+    @apply block w-full rounded-field border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+  }
+
+  .field-label {
+    @apply mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-red-600 dark:text-red-400;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink;
+  }
+
+  .nav-link-active {
+    @apply text-ink;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+body {
+  font-family: var(--font-primary), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-secondary), Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
