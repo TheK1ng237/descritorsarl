@@ -8,30 +8,26 @@ import { useTranslations } from 'next-intl';
 import { Mail, Phone, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
-const createContactSchema = (isFrench: boolean) =>
-  z.object({
-    name: z
-      .string()
-      .min(2, isFrench ? 'Nom trop court' : 'Name is too short'),
-    email: z
-      .string()
-      .email(isFrench ? 'Adresse email invalide' : 'Invalid email address'),
+type ContactFormData = {
+  name: string;
+  email: string;
+  company?: string;
+  subject: string;
+  message: string;
+  website?: string;
+};
+
+export default function ContactForm() {
+  const t = useTranslations('contact');
+  const form = useTranslations('contact.form');
+  const contactSchema = z.object({
+    name: z.string().min(2, form('validation.nameTooShort')),
+    email: z.string().email(form('validation.emailInvalid')),
     company: z.string().optional(),
-    subject: z
-      .string()
-      .min(2, isFrench ? 'Sujet trop court' : 'Subject is too short'),
-    message: z
-      .string()
-      .min(10, isFrench ? 'Message trop court' : 'Message is too short'),
+    subject: z.string().min(2, form('validation.subjectTooShort')),
+    message: z.string().min(10, form('validation.messageTooShort')),
     website: z.string().optional(),
   });
-
-type ContactFormData = z.infer<ReturnType<typeof createContactSchema>>;
-
-export default function ContactForm({ locale }: { locale: string }) {
-  const isFrench = locale === 'fr';
-  const t = useTranslations('contact');
-  const contactSchema = createContactSchema(isFrench);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const {
@@ -89,13 +85,13 @@ export default function ContactForm({ locale }: { locale: string }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <label className="field-label" htmlFor="contact-name">
-            {isFrench ? 'Nom' : 'Name'}
+            {form('name')}
           </label>
           <input
             {...register('name')}
             id="contact-name"
             className="field"
-            placeholder={isFrench ? 'Votre nom' : 'Your name'}
+            placeholder={form('namePlaceholder')}
           />
           {errors.name && <span className="field-error">{errors.name.message}</span>}
         </div>
@@ -108,7 +104,7 @@ export default function ContactForm({ locale }: { locale: string }) {
             id="contact-email"
             type="email"
             className="field"
-            placeholder={isFrench ? 'prenom@entreprise.com' : 'name@company.com'}
+            placeholder={form('emailPlaceholder')}
           />
           {errors.email && <span className="field-error">{errors.email.message}</span>}
         </div>
@@ -116,59 +112,51 @@ export default function ContactForm({ locale }: { locale: string }) {
 
       <div className="space-y-2">
         <label className="field-label" htmlFor="contact-company">
-          {isFrench ? 'Entreprise' : 'Company'}
+          {form('company')}
         </label>
         <input
           {...register('company')}
           id="contact-company"
           className="field"
-          placeholder={isFrench ? 'Votre entreprise' : 'Your company'}
+          placeholder={form('companyPlaceholder')}
         />
       </div>
 
       <div className="space-y-2">
         <label className="field-label" htmlFor="contact-subject">
-          {isFrench ? 'Sujet' : 'Subject'}
+          {form('subject')}
         </label>
         <input
           {...register('subject')}
           id="contact-subject"
           className="field"
-          placeholder={
-            isFrench ? 'Refonte de site web' : 'Website redesign'
-          }
+          placeholder={form('subjectPlaceholder')}
         />
         {errors.subject && <span className="field-error">{errors.subject.message}</span>}
       </div>
 
       <div className="space-y-2">
         <label className="field-label" htmlFor="contact-message">
-          Message
+          {form('message')}
         </label>
         <textarea
           {...register('message')}
           id="contact-message"
           rows={5}
           className="field"
-          placeholder={
-            isFrench ? 'Décrivez votre besoin...' : 'Tell us about your needs...'
-          }
+          placeholder={form('messagePlaceholder')}
         />
         {errors.message && <span className="field-error">{errors.message.message}</span>}
       </div>
 
       {/* Honeypot caché */}
       <div className="absolute -top-10 -left-10 opacity-0 pointer-events-none">
-        <label>{isFrench ? 'Laissez ce champ vide' : 'Leave this field empty'}</label>
+        <label>{form('honeypot')}</label>
         <input {...register('website')} aria-hidden="true" tabIndex={-1} autoComplete="off" />
       </div>
 
       <Button variant="primary" disabled={isSubmitting || status === 'loading'} className="w-full md:w-auto">
-        {isSubmitting
-          ? isFrench
-            ? 'Envoi en cours…'
-            : 'Sending…'
-          : t('primary')}
+        {isSubmitting ? form('sending') : t('primary')}
       </Button>
 
       <div className="mt-8 pt-6 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
@@ -176,7 +164,7 @@ export default function ContactForm({ locale }: { locale: string }) {
           {
             id: 'location',
             Icon: Building2,
-            label: isFrench ? 'Douala, Cameroun' : 'Douala, Cameroon',
+            label: t('city'),
           },
           { id: 'mail', Icon: Mail, label: 'contact@descriptor-sarl.com' },
           { id: 'phone', Icon: Phone, label: '+237 674 05 55 96' },

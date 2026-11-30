@@ -1,13 +1,13 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 
 export function SiteFooter() {
   const t = useTranslations('footer');
   const nav = useTranslations('nav');
-  const isFrench = useLocale() === 'fr';
+  const a11y = useTranslations('accessibility');
 
   return (
     <footer className="border-t border-line bg-surface py-14">
@@ -17,7 +17,7 @@ export function SiteFooter() {
             <div className="mb-4 flex items-center gap-3">
               <Image
                 src="/images/logo-descriptor.png"
-                alt="Scriptor — Veille et web"
+                alt={a11y('logoAlt')}
                 width={2053}
                 height={766}
                 sizes="150px"
@@ -55,7 +55,7 @@ export function SiteFooter() {
               {t('contact')}
             </h2>
             <address className="not-italic text-sm leading-7 text-ink-muted">
-              {isFrench ? 'Douala, Cameroun' : 'Douala, Cameroon'}<br />
+              {t('city')}<br />
               <a href="tel:+237674055596" className="hover:text-ink">
                 +237 674 05 55 96
               </a>

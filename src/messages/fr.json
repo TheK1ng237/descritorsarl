@@ -11,49 +11,227 @@
     "primary": "Contactez-nous",
     "secondary": "Découvrir"
   },
+  "accessibility": {
+    "logoAlt": "Descriptor SARL",
+    "skipToContent": "Aller au contenu",
+    "mainNavigation": "Navigation principale",
+    "mobileNavigation": "Navigation mobile",
+    "switchLanguage": "Passer en anglais",
+    "switchToDark": "Passer en mode sombre",
+    "switchToLight": "Passer en mode clair",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
   "home": {
     "title": "Descriptor SARL",
-    "subtitle": "Agence-conseil en web et marketing digital"
+    "subtitle": "Agence-conseil en web et marketing digital",
+    "eyebrow": "Descriptor SARL · Douala, Cameroun",
+    "heroPhotoAlt": "Échange de travail entre collègues autour d’un ordinateur.",
+    "heroPhotoCaption": "Photo d’illustration · Unsplash",
+    "heroTitle": "Saisir l’opportunité du digital.",
+    "heroDescription": "Depuis 2016, Descriptor conseille et accompagne les organisations dans le web, le marketing digital et l’intégration de l’intelligence artificielle à leurs activités.",
+    "heroSupport": "Du conseil à la réalisation, un interlocuteur à chaque étape.",
+    "areasTitle": "Trois pôles, du conseil jusqu’à la mise en œuvre.",
+    "areasDescription": "Descriptor réunit le développement web, la communication digitale et l’intelligence artificielle au sein de la même agence.",
+    "departments": {
+      "web": {
+        "title": "Développement web",
+        "description": "Sites, applications et outils numériques conçus pour les besoins de chaque organisation.",
+        "alt": "Ordinateur affichant du code pendant un travail de développement."
+      },
+      "communication": {
+        "title": "Communication digitale",
+        "description": "Stratégie, présence sur les réseaux sociaux et accompagnement de la communication en ligne.",
+        "alt": "Téléphone et ordinateur utilisés pour consulter une interface numérique."
+      },
+      "ai": {
+        "title": "Intelligence artificielle",
+        "description": "Intégration d’outils d’IA dans les processus de travail et de productivité.",
+        "alt": "Tableau de bord consulté sur un ordinateur portable."
+      }
+    },
+    "trainingTitle": "La formation numérique, en ligne et en présentiel.",
+    "trainingDescription": "Africa Digital Campus est le projet de formation porté par Descriptor. Les programmes couvrent notamment le marketing digital, le commerce en ligne, le cloud et la gestion de projets numériques.",
+    "trainingDetails": "Les sessions à distance permettent de suivre les cours depuis différents pays ; des rencontres en présentiel complètent le parcours lorsque le format le demande.",
+    "trainingLink": "Découvrir Africa Digital Campus",
+    "trainingAlt": "Cours en présentiel avec un formateur et des apprenants.",
+    "trainingRemoteAlt": "Échange à distance autour d’un ordinateur portable.",
+    "workspaceAlt": "Espace de travail lumineux avec une table de réunion.",
+    "illustrativePhoto": "Photo d’illustration",
+    "closingTitle": "Parlons de votre projet.",
+    "closingDescription": "Un besoin en développement web, en communication digitale ou en automatisation ? Présentez-nous votre contexte.",
+    "metadataTitle": "Accueil",
+    "metadataDescription": "Depuis Douala, Descriptor SARL conseille et réalise des projets en développement web, communication digitale et intelligence artificielle."
   },
   "about": {
     "title": "À propos de nous",
-    "content": "Descriptor SARL est une agence-conseil spécialisée dans les métiers du web et du marketing digital. Nous accompagnons nos clients à améliorer leur visibilité en ligne et à optimiser leurs processus de productivité grâce à l'intégration de l'intelligence artificielle."
+    "content": "Descriptor SARL est une agence-conseil spécialisée dans les métiers du web et du marketing digital. Nous accompagnons nos clients à améliorer leur visibilité en ligne et à optimiser leurs processus de productivité grâce à l’intégration de l’intelligence artificielle.",
+    "eyebrow": "Descriptor SARL · Douala, Cameroun",
+    "founding": "Fondée en 2016 par Armand Nguiffo, l’agence conseille ses clients et peut aussi réaliser les projets qu’elle accompagne, de la conception à la mise en œuvre.",
+    "photoAlt": "Deux collègues travaillent ensemble devant un ordinateur.",
+    "illustrativePhoto": "Photo d’illustration · Unsplash",
+    "adviceTitle": "Conseil et réalisation",
+    "adviceDescription": "L’équipe accompagne les organisations dans leurs enjeux numériques, puis peut prendre en charge les éléments et activités recommandés.",
+    "areasTitle": "Trois pôles d’activité",
+    "webLabel": "Web",
+    "communicationLabel": "Communication digitale",
+    "aiLabel": "Intelligence artificielle",
+    "webDescription": "Développement de sites, applications et solutions numériques.",
+    "communicationDescription": "Stratégie et accompagnement des réseaux sociaux.",
+    "aiDescription": "Intégration d’outils d’IA aux processus de travail.",
+    "campusAlt": "Petit groupe échange autour d’un ordinateur pendant une formation.",
+    "campusDescription": "Projet de formation de Descriptor : marketing digital, commerce en ligne, cloud et gestion de projets numériques. L’offre s’est développée pour inclure des cours à distance et des sessions en présentiel.",
+    "campusLink": "Découvrir le campus",
+    "metadataTitle": "À propos",
+    "metadataDescription": "Créée à Douala en 2016, Descriptor SARL réunit le développement web, la communication digitale, l’intelligence artificielle et la formation."
   },
   "services": {
     "title": "Nos services",
     "subtitle": "Des solutions pensées pour vos besoins numériques",
-    "web": {
-      "title": "Web",
-      "content": "Création de sites web, applications web et solutions sur mesure."
+    "photoNote": "Les visuels de cette page sont des photos d’illustration sous licence Unsplash, et non des photographies de projets clients.",
+    "items": {
+      "web": {
+        "title": "Développement web",
+        "description": "Analyse du besoin, conception de solutions web et développement d’applications adaptées aux usages de l’organisation.",
+        "alt": "Écran affichant du code sur un ordinateur portable.",
+        "bullets": {
+          "analysis": "Analyse fonctionnelle et conception",
+          "interfaces": "Développement d’interfaces web",
+          "management": "Outils de gestion et d’administration"
+        },
+        "link": "Discuter de ce besoin"
+      },
+      "communication": {
+        "title": "Communication digitale",
+        "description": "Accompagnement de la présence en ligne : stratégie de communication et gestion des réseaux sociaux.",
+        "alt": "Applications de réseaux sociaux affichées sur un téléphone."
+      },
+      "ai": {
+        "title": "Intelligence artificielle",
+        "description": "Étude des processus de travail et intégration d’outils d’intelligence artificielle pour soutenir la productivité.",
+        "alt": "Tableau de bord consulté sur un ordinateur portable."
+      }
     },
-    "social": {
-      "title": "Réseaux sociaux",
-      "content": "Stratégies de communication et gestion de vos réseaux sociaux."
-    },
-    "ai": {
-      "title": "Intelligence artificielle",
-      "content": "Intégration de l'IA pour automatiser vos processus et optimiser vos résultats."
-    }
+    "trainingTitle": "Des formations aux métiers du numérique.",
+    "trainingDescription": "La branche de formation de Descriptor propose des parcours en marketing digital, commerce en ligne, cloud et gestion de projets numériques, à distance ou en présentiel.",
+    "trainingLink": "Consulter les formations",
+    "trainingAlt": "Apprenants réunis pour une session de formation en présentiel.",
+    "illustrativePhoto": "Photo d’illustration · Unsplash",
+    "metadataTitle": "Nos services",
+    "metadataDescription": "Développement web, communication digitale, intelligence artificielle et formation numérique à Douala."
   },
   "projects": {
     "title": "Nos réalisations",
-    "subtitle": "Projets menés pour nos clients"
+    "subtitle": "Projets menés pour nos clients",
+    "eyebrow": "Missions et références",
+    "description": "Des missions de communication digitale, des études de marché et des projets numériques menés avec des organisations au Cameroun et dans la sous-région.",
+    "heroAlt": "Échange de travail entre deux professionnelles autour d’un ordinateur.",
+    "heroCaption": "Photo d’illustration · Unsplash, sans lien avec les références ci-dessous",
+    "photoNotice": "Les photos ci-dessous illustrent des activités numériques ; elles ne représentent pas les équipes, les clients ou les livrables des projets cités.",
+    "dashboardAlt": "Ordinateur affichant un tableau de bord numérique.",
+    "interfaceAlt": "Téléphone et ordinateur présentant une interface numérique.",
+    "referencesTitle": "Références communiquées par Descriptor.",
+    "metadataTitle": "Nos réalisations",
+    "metadataDescription": "Références de Descriptor SARL : Hôtel Narita, PAD, Savants Sanette, Comptoir Fermier et Voratis · Numéroshop.",
+    "references": {
+      "hotelNarita": {
+        "kind": "Communication digitale",
+        "detail": "Accompagnement de longue durée sur la communication digitale de l’établissement."
+      },
+      "pad": {
+        "kind": "Études de marché",
+        "detail": "Étude de marché — l’un de nos premiers contrats significatifs."
+      },
+      "savantsSanette": {
+        "kind": "Accompagnement internet",
+        "detail": "Prise en charge complète de la présence internet du client."
+      },
+      "comptoirFermier": {
+        "kind": "Étude de marquage",
+        "detail": "Étude régionale de marquage et de recherche, pilotée sur site à Libreville."
+      },
+      "voratis": {
+        "kind": "Partenariat produit",
+        "detail": "Accompagnement d’une entreprise canadienne en déploiement : outils de santé et plateforme numérique Numéroshop."
+      }
+    }
   },
   "news": {
     "title": "Actualités",
-    "subtitle": "Dernières nouvelles et publications"
+    "subtitle": "Dernières nouvelles et publications",
+    "empty": "Aucune actualité n’a été publiée à ce jour.",
+    "metadataTitle": "Actualités",
+    "metadataDescription": "Dernières nouvelles et publications de Descriptor SARL."
   },
   "contact": {
     "title": "Contactez-nous",
     "primary": "Envoyer le message",
     "success": "Message envoyé avec succès",
-    "error": "Erreur lors de l'envoi"
+    "error": "Erreur lors de l’envoi",
+    "eyebrow": "Douala · Cameroun",
+    "intro": "Web, communication digitale ou intelligence artificielle : dites-nous en plus sur votre projet, nous vous répondons.",
+    "photoAlt": "Professionnels en discussion autour d’un projet.",
+    "illustrativePhoto": "Photo d’illustration · Unsplash",
+    "detailsTitle": "Informations pratiques",
+    "addressLabel": "Adresse",
+    "emailLabel": "Email",
+    "city": "Douala, Cameroun",
+    "phoneLabel": "Téléphone",
+    "referencesLabel": "Références",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "emailPlaceholder": "prenom@entreprise.com",
+      "company": "Entreprise",
+      "companyPlaceholder": "Votre entreprise",
+      "subject": "Sujet",
+      "subjectPlaceholder": "Refonte de site web",
+      "message": "Message",
+      "messagePlaceholder": "Décrivez votre besoin...",
+      "honeypot": "Laissez ce champ vide",
+      "sending": "Envoi en cours…",
+      "validation": {
+        "nameTooShort": "Nom trop court",
+        "emailInvalid": "Adresse email invalide",
+        "subjectTooShort": "Sujet trop court",
+        "messageTooShort": "Message trop court"
+      }
+    },
+    "metadataTitle": "Contact",
+    "metadataDescription": "Contactez Descriptor SARL pour vos projets web, marketing digital et IA."
+  },
+  "carousel": {
+    "carousel": "carrousel",
+    "sectionLabel": "Références clients",
+    "eyebrow": "Nos références",
+    "title": "Ils nous ont fait confiance.",
+    "allReferences": "Toutes les références",
+    "photoCaption": "Photo d’illustration · ne représente pas ce client",
+    "previous": "Référence précédente",
+    "next": "Référence suivante",
+    "choose": "Choisir une référence",
+    "show": "Afficher",
+    "slide": "diapositive",
+    "of": "sur",
+    "photoNote": "Les missions et références sont décrites à partir des informations communiquées par Descriptor SARL. Les photos sont des illustrations libres de droits.",
+    "images": {
+      "hotel": "Hôtel en bord de mer.",
+      "meeting": "Équipe en réunion devant un tableau de planification.",
+      "developers": "Collègues travaillant ensemble sur ordinateur.",
+      "workspace": "Espace de travail avec une table de réunion.",
+      "interface": "Téléphone présentant une interface numérique."
+    }
   },
   "footer": {
     "rights": "Tous droits réservés.",
     "description": "Agence-conseil basée à Douala. Web, communication digitale, intelligence artificielle et formation numérique.",
     "navigation": "Navigation",
     "contact": "Contact",
-    "imageCredits": "Photos d’illustration : Unsplash"
+    "imageCredits": "Photos d’illustration : Unsplash",
+    "city": "Douala, Cameroun"
+  },
+  "metadata": {
+    "title": "Descriptor SARL — Agence-conseil web, marketing digital et IA",
+    "description": "Descriptor SARL accompagne les organisations dans leur visibilité web, leur communication digitale et l’intégration de l’intelligence artificielle dans leurs processus."
   }
 }

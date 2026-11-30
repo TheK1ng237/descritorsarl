@@ -1,45 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { Reference } from '@/lib/references';
 import { IllustrativePhoto } from './IllustrativePhoto';
 
 const referenceImages = [
-  {
-    src: '/images/hotel-illustration.jpg',
-    alt: { fr: 'Hôtel en bord de mer.', en: 'A seaside hotel.' },
-  },
-  {
-    src: '/images/equipe-reunion.jpg',
-    alt: {
-      fr: 'Équipe en réunion devant un tableau de planification.',
-      en: 'Team meeting around a planning board.',
-    },
-  },
-  {
-    src: '/images/equipe-developpeurs.jpg',
-    alt: {
-      fr: 'Collègues travaillant ensemble sur ordinateur.',
-      en: 'Colleagues working together at a computer.',
-    },
-  },
-  {
-    src: '/images/atelier-numerique.jpg',
-    alt: {
-      fr: 'Espace de travail avec une table de réunion.',
-      en: 'A workspace with a meeting table.',
-    },
-  },
-  {
-    src: '/images/communication-1.jpg',
-    alt: {
-      fr: 'Téléphone présentant une interface numérique.',
-      en: 'A smartphone displaying a digital interface.',
-    },
-  },
+  { src: '/images/hotel-illustration.jpg', key: 'hotel' },
+  { src: '/images/equipe-reunion.jpg', key: 'meeting' },
+  { src: '/images/equipe-developpeurs.jpg', key: 'developers' },
+  { src: '/images/atelier-numerique.jpg', key: 'workspace' },
+  { src: '/images/communication-1.jpg', key: 'interface' },
 ] as const;
 
 type ClientCarouselProps = {
@@ -47,8 +20,8 @@ type ClientCarouselProps = {
 };
 
 export function ClientCarousel({ references }: ClientCarouselProps) {
-  const locale = useLocale();
-  const isFrench = locale === 'fr';
+  const t = useTranslations('carousel');
+  const projectT = useTranslations('projects');
   const [activeIndex, setActiveIndex] = useState(0);
   const reference = references[activeIndex];
   const image = referenceImages[activeIndex];
@@ -67,21 +40,19 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
   return (
     <section
       className="section border-y border-line bg-surface"
-      aria-label={isFrench ? 'Références clients' : 'Client references'}
-      aria-roledescription={isFrench ? 'carrousel' : 'carousel'}
+      aria-label={t('sectionLabel')}
+      aria-roledescription={t('carousel')}
     >
       <div className="shell">
         <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-              {isFrench ? 'Nos références' : 'Selected references'}
+              {t('eyebrow')}
             </p>
-            <h2 className="h2">
-              {isFrench ? 'Ils nous ont fait confiance.' : 'Organizations we have worked with.'}
-            </h2>
+            <h2 className="h2">{t('title')}</h2>
           </div>
           <Link href="/projects" className="link-underline">
-            {isFrench ? 'Toutes les références' : 'All references'}
+            {t('allReferences')}
             <ChevronRight size={17} />
           </Link>
         </div>
@@ -89,31 +60,27 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
         <div
           className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-14"
           role="group"
-          aria-roledescription={isFrench ? 'diapositive' : 'slide'}
-          aria-label={`${activeIndex + 1} ${isFrench ? 'sur' : 'of'} ${references.length}`}
+          aria-roledescription={t('slide')}
+          aria-label={`${activeIndex + 1} ${t('of')} ${references.length}`}
         >
           <IllustrativePhoto
             key={image.src}
             src={image.src}
-            alt={isFrench ? image.alt.fr : image.alt.en}
-            caption={
-              isFrench
-                ? 'Photo d’illustration · ne représente pas ce client'
-                : 'Illustrative photo · does not depict this client'
-            }
+            alt={t(`images.${image.key}`)}
+            caption={t('photoCaption')}
             frameClassName="aspect-[16/10]"
             sizes="(max-width: 768px) 100vw, 55vw"
           />
 
           <div aria-live="polite" aria-atomic="true">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-primary">
-              {isFrench ? reference.kind.fr : reference.kind.en}
+              {projectT(`references.${reference.id}.kind`)}
             </p>
             <h3 className="mb-5 font-display text-3xl text-ink md:text-4xl">
               {reference.name}
             </h3>
             <p className="max-w-prose leading-relaxed text-ink-muted">
-              {isFrench ? reference.detail.fr : reference.detail.en}
+              {projectT(`references.${reference.id}.detail`)}
             </p>
 
             <div className="mt-8 flex items-center justify-between gap-5">
@@ -126,7 +93,7 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
                   type="button"
                   onClick={showPrevious}
                   className="rounded-field border border-line p-2.5 text-ink transition-colors hover:border-primary hover:text-primary"
-                  aria-label={isFrench ? 'Référence précédente' : 'Previous reference'}
+                  aria-label={t('previous')}
                 >
                   <ChevronLeft size={19} />
                 </button>
@@ -134,20 +101,20 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
                   type="button"
                   onClick={showNext}
                   className="rounded-field border border-line p-2.5 text-ink transition-colors hover:border-primary hover:text-primary"
-                  aria-label={isFrench ? 'Référence suivante' : 'Next reference'}
+                  aria-label={t('next')}
                 >
                   <ChevronRight size={19} />
                 </button>
               </div>
             </div>
 
-            <div className="mt-5 flex gap-2" role="group" aria-label={isFrench ? 'Choisir une référence' : 'Choose a reference'}>
+            <div className="mt-5 flex gap-2" role="group" aria-label={t('choose')}>
               {references.map((item, index) => (
                 <button
                   key={item.name}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  aria-label={`${isFrench ? 'Afficher' : 'Show'} ${item.name}`}
+                  aria-label={`${t('show')} ${item.name}`}
                   aria-current={index === activeIndex ? 'true' : undefined}
                   className={`h-1.5 flex-1 transition-colors ${
                     index === activeIndex ? 'bg-primary' : 'bg-line hover:bg-primary/40'
@@ -158,9 +125,7 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
           </div>
         </div>
         <p className="mt-8 max-w-prose text-xs leading-relaxed text-ink-muted">
-          {isFrench
-            ? 'Les missions et références sont décrites à partir des informations communiquées par Descriptor SARL. Les photos sont des illustrations libres de droits.'
-            : 'Projects and references are described from information provided by Descriptor SARL. Photos are illustrative stock images.'}
+          {t('photoNote')}
         </p>
       </div>
     </section>

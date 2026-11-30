@@ -10,8 +10,8 @@ import { Link, usePathname } from '@/i18n/navigation';
 export function SiteHeader() {
   const t = useTranslations('nav');
   const cta = useTranslations('cta');
+  const a11y = useTranslations('accessibility');
   const locale = useLocale();
-  const isFrench = locale === 'fr';
   const pathname = usePathname();
   const { setTheme, theme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,7 +33,7 @@ export function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
             src="/images/logo-descriptor.png"
-            alt="Scriptor — Veille et web"
+            alt={a11y('logoAlt')}
             width={2053}
             height={766}
             priority
@@ -44,7 +44,7 @@ export function SiteHeader() {
 
         <nav
           className="hidden items-center gap-6 md:flex"
-          aria-label={isFrench ? 'Navigation principale' : 'Main navigation'}
+          aria-label={a11y('mainNavigation')}
         >
           {links.map(({ href, label }) => (
             <Link
@@ -64,8 +64,8 @@ export function SiteHeader() {
             locale={nextLocale}
             hrefLang={nextLocale}
             className="rounded-field px-2.5 py-2 font-mono text-xs font-semibold tracking-[0.12em] text-ink transition-colors hover:bg-surface"
-            aria-label={locale === 'fr' ? 'Switch to English' : 'Passer en français'}
-            title={locale === 'fr' ? 'Switch to English' : 'Passer en français'}
+            aria-label={a11y('switchLanguage')}
+            title={a11y('switchLanguage')}
             onClick={() => setMenuOpen(false)}
           >
             {localeLabel}
@@ -74,24 +74,8 @@ export function SiteHeader() {
             type="button"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             className="rounded-field p-2 text-ink-muted transition-colors hover:bg-surface hover:text-ink"
-            aria-label={
-              isFrench
-                ? theme === 'light'
-                  ? 'Passer en mode sombre'
-                  : 'Passer en mode clair'
-                : theme === 'light'
-                  ? 'Switch to dark mode'
-                  : 'Switch to light mode'
-            }
-            title={
-              isFrench
-                ? theme === 'light'
-                  ? 'Passer en mode sombre'
-                  : 'Passer en mode clair'
-                : theme === 'light'
-                  ? 'Switch to dark mode'
-                  : 'Switch to light mode'
-            }
+            aria-label={theme === 'light' ? a11y('switchToDark') : a11y('switchToLight')}
+            title={theme === 'light' ? a11y('switchToDark') : a11y('switchToLight')}
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
@@ -103,15 +87,7 @@ export function SiteHeader() {
             className="rounded-field p-2 text-ink md:hidden"
             aria-controls="navigation-mobile"
             aria-expanded={menuOpen}
-            aria-label={
-              isFrench
-                ? menuOpen
-                  ? 'Fermer le menu'
-                  : 'Ouvrir le menu'
-                : menuOpen
-                  ? 'Close menu'
-                  : 'Open menu'
-            }
+            aria-label={menuOpen ? a11y('closeMenu') : a11y('openMenu')}
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -123,7 +99,7 @@ export function SiteHeader() {
         <nav
           id="navigation-mobile"
           className="border-t border-line bg-canvas md:hidden"
-          aria-label={isFrench ? 'Navigation mobile' : 'Mobile navigation'}
+          aria-label={a11y('mobileNavigation')}
         >
           <div className="shell flex flex-col gap-1 py-4">
             {links.map(({ href, label }) => (
