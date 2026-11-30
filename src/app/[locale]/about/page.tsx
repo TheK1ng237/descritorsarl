@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { ChevronRight } from 'lucide-react';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
+import { illustrativeImages } from '@/lib/illustrative-images';
 
 export default async function About() {
   const t = await getTranslations('about');
@@ -13,9 +14,6 @@ export default async function About() {
         <div className="shell">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-                {t('eyebrow')}
-              </p>
               <h1 className="h1 mb-6">{t('title')}</h1>
               <p className="lead mb-6">{t('content')}</p>
               <p className="max-w-prose leading-relaxed text-ink-muted">
@@ -23,9 +21,8 @@ export default async function About() {
               </p>
             </div>
             <IllustrativePhoto
-              src="/images/reunion-equipe.jpg"
+              src={illustrativeImages.teamMeeting}
               alt={t('photoAlt')}
-              caption={t('illustrativePhoto')}
               frameClassName="aspect-[4/3]"
               sizes="(max-width: 1024px) 100vw, 45vw"
               priority
@@ -70,7 +67,7 @@ export default async function About() {
 
             <div className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pt-0 lg:pl-10">
               <IllustrativePhoto
-                src="/images/formation.jpg"
+                src={illustrativeImages.trainingInstructor}
                 alt={t('campusAlt')}
                 frameClassName="mb-5 aspect-[16/10]"
                 sizes="(max-width: 1024px) 100vw, 30vw"

@@ -27,14 +27,6 @@ export function SiteFooter() {
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
               {t('description')}
             </p>
-            <a
-              className="mt-4 inline-block text-xs text-ink-muted underline decoration-line underline-offset-4 hover:text-ink"
-              href="https://unsplash.com/license"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('imageCredits')}
-            </a>
           </div>
 
           <div>

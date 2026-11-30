@@ -50,9 +50,6 @@ export default async function BlogArticle({
               <span aria-hidden="true">←</span> {t('backToBlog')}
             </Link>
             <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-muted">
-              <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-mono uppercase tracking-[0.12em] text-primary">
-                Blog
-              </span>
               {validPublishedDate && (
                 <time dateTime={article.publishedAt ?? undefined}>
                   {new Intl.DateTimeFormat(params.locale, { dateStyle: 'long' }).format(validPublishedDate)}
@@ -96,7 +93,9 @@ export default async function BlogArticle({
             </div>
             <aside className="hidden lg:block">
               <div className="sticky top-28 border-l-2 border-primary/30 pl-5">
-                <p className="eyebrow">{params.locale === 'fr' ? 'Lecture' : 'Reading'}</p>
+                <h2 className="font-semibold text-ink">
+                  {params.locale === 'fr' ? 'Temps de lecture' : 'Reading time'}
+                </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                   {params.locale === 'fr'
                     ? `Environ ${readingMinutes} minute${readingMinutes > 1 ? 's' : ''} de lecture.`

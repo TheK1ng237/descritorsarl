@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
 import { getPublicReferences } from '@/features/api/public';
+import { illustrativeImages } from '@/lib/illustrative-images';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,18 +17,14 @@ export default async function Projects() {
         <div className="shell">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-                {t('eyebrow')}
-              </p>
               <h1 className="h1 mb-6">{t('title')}</h1>
               <p className="lead">
                 {t('description')}
               </p>
             </div>
             <IllustrativePhoto
-              src="/images/reunion-equipe.jpg"
+              src={illustrativeImages.marketResearch}
               alt={t('heroAlt')}
-              caption={t('heroCaption')}
               frameClassName="aspect-[4/3]"
               sizes="(max-width: 1024px) 100vw, 45vw"
               priority
@@ -38,18 +35,15 @@ export default async function Projects() {
 
       <section className="pb-20 lg:pb-28">
         <div className="shell">
-          <p className="mb-5 max-w-prose text-sm leading-relaxed text-ink-muted">
-            {t('photoNotice')}
-          </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.2fr_0.8fr]">
             <IllustrativePhoto
-              src="/images/analyse-digitale.jpg"
+              src={illustrativeImages.digitalProduct}
               alt={t('dashboardAlt')}
               frameClassName="aspect-[16/10]"
               sizes="(max-width: 768px) 100vw, 60vw"
             />
             <IllustrativePhoto
-              src="/images/communication-1.jpg"
+              src={illustrativeImages.socialMedia}
               alt={t('interfaceAlt')}
               frameClassName="aspect-[16/10] md:aspect-auto md:h-full"
               sizes="(max-width: 768px) 100vw, 40vw"
@@ -70,7 +64,7 @@ export default async function Projects() {
                 className="grid gap-3 py-6 md:grid-cols-[0.7fr_0.8fr_1.5fr] md:gap-8"
               >
                 <h3 className="font-display text-xl">{reference.name}</h3>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
+                <p className="text-sm font-medium text-primary">
                   {reference.kind}
                 </p>
                 <p className="text-sm leading-relaxed text-ink-muted">

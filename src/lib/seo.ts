@@ -4,7 +4,7 @@ const configuredSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://descritorsarl.vercel.app';
 
 export const BASE_URL = new URL(configuredSiteUrl).origin;
-export const SOCIAL_IMAGE = '/images/equipe-developpeurs.jpg';
+export const SOCIAL_IMAGE = '/images/graphiste/digital-product.webp';
 
 export function pageMetadata({
   title,
@@ -50,9 +50,9 @@ export function pageMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1400,
-          height: 933,
-          type: 'image/jpeg',
+          width: 1800,
+          height: 1450,
+          type: 'image/webp',
           alt: title,
         },
       ],
@@ -64,8 +64,8 @@ export function pageMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1400,
-          height: 933,
+          width: 1800,
+          height: 1450,
           alt: title,
         },
       ],

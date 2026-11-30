@@ -2,52 +2,70 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import styles from './SwipePhoto.module.css';
 
-type CrossfadePhotoProps = {
+export type SlideDirection = 'next' | 'previous';
+
+type SwipePhotoProps = {
   src: string;
   alt: string;
-  caption?: string;
+  direction: SlideDirection;
   frameClassName?: string;
   sizes?: string;
 };
 
-const FADE_DURATION_MS = 700;
+const SLIDE_DURATION_MS = 500;
 
-export function CrossfadePhoto({
+export function SwipePhoto({
   src,
   alt,
-  caption,
+  direction,
   frameClassName = 'aspect-[4/3]',
   sizes = '(max-width: 768px) 100vw, 50vw',
-}: CrossfadePhotoProps) {
+}: SwipePhotoProps) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const [previousSrc, setPreviousSrc] = useState<string | null>(null);
+  const [currentDirection, setCurrentDirection] = useState(direction);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const [incomingImageLoaded, setIncomingImageLoaded] = useState(true);
   const currentSrcRef = useRef(src);
 
   useEffect(() => {
     if (src === currentSrcRef.current) return;
 
-    const previous = currentSrcRef.current;
+    setPreviousSrc(currentSrcRef.current);
     currentSrcRef.current = src;
-    setPreviousSrc(previous);
     setCurrentSrc(src);
+    setCurrentDirection(direction);
     setIsTransitioning(true);
     setHasStarted(false);
+    setIncomingImageLoaded(false);
+  }, [direction, src]);
 
-    const frameId = window.requestAnimationFrame(() => setHasStarted(true));
+  useEffect(() => {
+    if (!isTransitioning || !incomingImageLoaded) return;
+
+    setHasStarted(true);
     const timeoutId = window.setTimeout(() => {
       setPreviousSrc(null);
       setIsTransitioning(false);
       setHasStarted(false);
-    }, FADE_DURATION_MS);
+    }, SLIDE_DURATION_MS + 50);
 
     return () => {
-      window.cancelAnimationFrame(frameId);
       window.clearTimeout(timeoutId);
     };
-  }, [src]);
+  }, [incomingImageLoaded, isTransitioning]);
+
+  const incomingClassName = !isTransitioning
+    ? ''
+    : hasStarted
+      ? currentDirection === 'next' ? styles.enterFromRight : styles.enterFromLeft
+      : currentDirection === 'next' ? styles.preEnterFromRight : styles.preEnterFromLeft;
+  const outgoingClassName = isTransitioning && hasStarted
+    ? currentDirection === 'next' ? styles.exitToLeft : styles.exitToRight
+    : '';
 
   return (
     <figure>
@@ -59,27 +77,20 @@ export function CrossfadePhoto({
             fill
             sizes={sizes}
             aria-hidden="true"
-            className={`absolute inset-0 object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-              isTransitioning && hasStarted ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`absolute inset-0 object-cover ${outgoingClassName}`}
           />
         )}
         <Image
+          key={currentSrc}
           src={currentSrc}
           alt={alt}
           fill
           sizes={sizes}
           priority
-          className={`absolute inset-0 object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-            isTransitioning && !hasStarted ? 'opacity-0' : 'opacity-100'
-          }`}
+          onLoad={() => setIncomingImageLoaded(true)}
+          className={`absolute inset-0 object-cover ${incomingClassName}`}
         />
       </div>
-      {caption && (
-        <figcaption className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
-          {caption}
-        </figcaption>
-      )}
     </figure>
   );
 }

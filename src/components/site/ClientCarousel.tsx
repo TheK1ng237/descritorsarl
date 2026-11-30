@@ -5,16 +5,17 @@ import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { Reference } from '@/features/api/types';
-import { CrossfadePhoto } from './CrossfadePhoto';
+import { illustrativeImages } from '@/lib/illustrative-images';
+import { SwipePhoto, type SlideDirection } from './SwipePhoto';
 
 const AUTOPLAY_DURATION_MS = 5000;
 
 const referenceImages = [
-  '/images/hotel-illustration.jpg',
-  '/images/equipe-reunion.jpg',
-  '/images/equipe-developpeurs.jpg',
-  '/images/atelier-numerique.jpg',
-  '/images/communication-1.jpg',
+  illustrativeImages.businessMeeting,
+  illustrativeImages.marketResearch,
+  illustrativeImages.videoCreation,
+  illustrativeImages.digitalStrategy,
+  illustrativeImages.webDevelopment,
 ];
 
 type ClientCarouselProps = {
@@ -24,6 +25,7 @@ type ClientCarouselProps = {
 export function ClientCarousel({ references }: ClientCarouselProps) {
   const t = useTranslations('carousel');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<SlideDirection>('next');
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
@@ -58,6 +60,7 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
       if (nextProgress >= 100) {
         progressRef.current = 0;
         setProgress(0);
+        setSlideDirection('next');
         setActiveIndex((index) => (index + 1) % references.length);
         return;
       }
@@ -78,13 +81,22 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
     progressRef.current = 0;
     setProgress(0);
     setProgressEpoch((epoch) => epoch + 1);
+    setSlideDirection('previous');
     setActiveIndex((index) => (index === 0 ? references.length - 1 : index - 1));
   };
   const showNext = () => {
     progressRef.current = 0;
     setProgress(0);
     setProgressEpoch((epoch) => epoch + 1);
+    setSlideDirection('next');
     setActiveIndex((index) => (index + 1) % references.length);
+  };
+  const showReference = (index: number) => {
+    progressRef.current = 0;
+    setProgress(0);
+    setProgressEpoch((epoch) => epoch + 1);
+    setSlideDirection(index >= activeIndex ? 'next' : 'previous');
+    setActiveIndex(index);
   };
 
   return (
@@ -104,9 +116,6 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
       <div className="shell">
         <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-              {t('eyebrow')}
-            </p>
             <h2 className="h2">{t('title')}</h2>
           </div>
           <Link href="/projects" className="link-underline">
@@ -121,16 +130,16 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
           aria-roledescription={t('slide')}
           aria-label={`${activeIndex + 1} ${t('of')} ${references.length}`}
         >
-          <CrossfadePhoto
+          <SwipePhoto
             src={image}
             alt={reference.name}
-            caption={t('photoCaption')}
+            direction={slideDirection}
             frameClassName="aspect-[16/10]"
             sizes="(max-width: 768px) 100vw, 55vw"
           />
 
           <div aria-live="polite" aria-atomic="true">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-primary">
+            <p className="mb-4 text-sm font-medium text-primary">
               {reference.kind}
             </p>
             <h3 className="mb-5 font-display text-3xl text-ink md:text-4xl">
@@ -184,12 +193,7 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
                 <button
                   key={item.name}
                   type="button"
-                  onClick={() => {
-                    progressRef.current = 0;
-                    setProgress(0);
-                    setProgressEpoch((epoch) => epoch + 1);
-                    setActiveIndex(index);
-                  }}
+                  onClick={() => showReference(index)}
                   aria-label={`${t('show')} ${item.name}`}
                   aria-current={index === activeIndex ? 'true' : undefined}
                   className="relative h-1.5 flex-1 overflow-hidden bg-line transition-colors hover:bg-primary/40"
@@ -205,9 +209,6 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
             </div>
           </div>
         </div>
-        <p className="mt-8 max-w-prose text-xs leading-relaxed text-ink-muted">
-          {t('photoNote')}
-        </p>
       </div>
     </section>
   );

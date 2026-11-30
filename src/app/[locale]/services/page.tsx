@@ -5,17 +5,13 @@ import { ChevronRight } from 'lucide-react';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
 import { getPublicServices } from '@/features/api/public';
+import { getServiceIllustration, illustrativeImages } from '@/lib/illustrative-images';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Services() {
   const t = await getTranslations('services');
   const { records: services, error } = await getPublicServices();
-  const serviceImages = [
-    '/images/developpement-web.jpg',
-    '/images/communication-2.jpg',
-    '/images/analyse-digitale.jpg',
-  ];
 
   return (
     <main>
@@ -23,15 +19,9 @@ export default async function Services() {
         <div className="shell">
           <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_0.7fr] lg:items-end">
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-                Descriptor SARL · Douala
-              </p>
               <h1 className="h1 mb-6">{t('title')}</h1>
               <p className="lead">{t('subtitle')}</p>
             </div>
-            <p className="text-sm leading-relaxed text-ink-muted">
-              {t('photoNote')}
-            </p>
           </div>
 
           <div className="divide-y divide-line border-y border-line">
@@ -43,7 +33,7 @@ export default async function Services() {
                 }`}
               >
                 <IllustrativePhoto
-                  src={serviceImages[index % serviceImages.length] ?? '/images/developpement-web.jpg'}
+                  src={getServiceIllustration(service.category)}
                   alt={service.title}
                   frameClassName={index % 2 ? 'aspect-[4/3]' : 'aspect-[5/4]'}
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -78,9 +68,6 @@ export default async function Services() {
       <section className="section border-t border-line bg-surface">
         <div className="shell grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-              Africa Digital Campus
-            </p>
             <h2 className="h2 mb-5">{t('trainingTitle')}</h2>
             <p className="mb-7 max-w-prose leading-relaxed text-ink-muted">
               {t('trainingDescription')}
@@ -96,9 +83,8 @@ export default async function Services() {
             </a>
           </div>
           <IllustrativePhoto
-            src="/images/formation-presentiel.jpg"
+            src={illustrativeImages.trainingClassroom}
             alt={t('trainingAlt')}
-            caption={t('illustrativePhoto')}
             frameClassName="aspect-[16/9]"
             sizes="(max-width: 1024px) 100vw, 55vw"
           />

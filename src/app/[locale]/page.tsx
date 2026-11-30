@@ -6,6 +6,7 @@ import { ClientCarousel } from '@/components/site/ClientCarousel';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
 import { getPublicReferences, getPublicServices } from '@/features/api/public';
+import { getServiceIllustration, illustrativeImages } from '@/lib/illustrative-images';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,9 +25,6 @@ export default async function Home() {
       <section className="border-b border-line">
         <div className="shell grid grid-cols-1 items-center gap-10 py-14 md:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:py-24">
           <div className="max-w-2xl">
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-              {t('eyebrow')}
-            </p>
             <h1 className="h1 mb-6">{t('heroTitle')}</h1>
             <p className="lead mb-8">{t('heroDescription')}</p>
             <div className="flex flex-wrap gap-3">
@@ -43,9 +41,8 @@ export default async function Home() {
           </div>
 
           <IllustrativePhoto
-            src="/images/equipe-developpeurs.jpg"
+            src={illustrativeImages.digitalProduct}
             alt={t('heroPhotoAlt')}
-            caption={t('heroPhotoCaption')}
             frameClassName="aspect-[4/3] lg:aspect-[5/6]"
             sizes="(max-width: 1024px) 100vw, 45vw"
             priority
@@ -63,14 +60,10 @@ export default async function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-3">
-            {departments.map((department, index) => (
+            {departments.map((department) => (
               <article key={department.id}>
                 <IllustrativePhoto
-                  src={[
-                    '/images/developpement-web.jpg',
-                    '/images/communication-1.jpg',
-                    '/images/analyse-digitale.jpg',
-                  ][index % 3] ?? '/images/developpement-web.jpg'}
+                  src={getServiceIllustration(department.category)}
                   alt={department.title}
                   frameClassName="aspect-[5/4]"
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -93,9 +86,6 @@ export default async function Home() {
       <section className="section border-y border-line bg-surface">
         <div className="shell grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-              Africa Digital Campus
-            </p>
             <h2 className="h2 mb-6">{t('trainingTitle')}</h2>
             <p className="mb-5 max-w-prose leading-relaxed text-ink-muted">
               {t('trainingDescription')}
@@ -116,20 +106,19 @@ export default async function Home() {
 
           <div className="grid grid-cols-[1.15fr_0.85fr] items-end gap-4">
             <IllustrativePhoto
-              src="/images/formation-presentiel.jpg"
+              src={illustrativeImages.trainingInstructor}
               alt={t('trainingAlt')}
-              caption={t('illustrativePhoto')}
               frameClassName="aspect-[4/5]"
               sizes="(max-width: 1024px) 65vw, 35vw"
             />
             <IllustrativePhoto
-              src="/images/formation-distance.jpg"
+              src={illustrativeImages.remoteMeeting}
               alt={t('trainingRemoteAlt')}
               frameClassName="aspect-[3/4]"
               sizes="(max-width: 1024px) 45vw, 25vw"
             />
             <IllustrativePhoto
-              src="/images/espace-travail.jpg"
+              src={illustrativeImages.meetingSpace}
               alt={t('workspaceAlt')}
               className="col-span-2"
               frameClassName="aspect-[16/7]"

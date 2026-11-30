@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import ContactForm from '@/features/contact/ContactForm';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
+import { illustrativeImages } from '@/lib/illustrative-images';
 
 export default async function Contact() {
   const t = await getTranslations('contact');
@@ -11,9 +12,6 @@ export default async function Contact() {
     <main>
       <section className="section">
         <div className="shell">
-          <div className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-            {t('eyebrow')}
-          </div>
           <h1 className="h1 mb-6">{t('title')}</h1>
           <p className="lead mb-12 max-w-prose">
             {t('intro')}
@@ -23,9 +21,8 @@ export default async function Contact() {
             <ContactForm />
             <aside>
               <IllustrativePhoto
-                src="/images/echange-professionnel.jpg"
+                src={illustrativeImages.partnership}
                 alt={t('photoAlt')}
-                caption={t('illustrativePhoto')}
                 className="mb-8"
                 frameClassName="aspect-[16/10]"
                 sizes="(max-width: 1024px) 100vw, 45vw"

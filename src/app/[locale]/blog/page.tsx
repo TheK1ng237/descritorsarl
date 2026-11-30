@@ -22,9 +22,6 @@ export default async function Blog({ params }: { params: { locale: string } }) {
     <main>
       <section className="section">
         <div className="shell">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">
-            Descriptor SARL
-          </p>
           <h1 className="h1 mb-4">{t('title')}</h1>
           <p className="lead max-w-prose">{t('subtitle')}</p>
           {records.length === 0 ? (
