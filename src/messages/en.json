@@ -198,7 +198,21 @@
       }
     },
     "metadataTitle": "Contact",
-    "metadataDescription": "Contact Descriptor SARL about your web, digital marketing and AI projects."
+    "metadataDescription": "Contact Descriptor SARL about your web, digital marketing and AI projects.",
+    "api": {
+      "serviceUnavailable": "Service temporarily unavailable",
+      "invalidData": "Invalid data",
+      "emailSubject": "[Descriptor SARL] New message: {subject}",
+      "emailIntro": "New contact message via the Descriptor SARL website.",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "companyLabel": "Company",
+      "companyEmpty": "Not provided",
+      "subjectLabel": "Subject",
+      "messageLabel": "Message",
+      "sendFailed": "Failed to send message",
+      "serverError": "Server error"
+    }
   },
   "carousel": {
     "carousel": "carousel",

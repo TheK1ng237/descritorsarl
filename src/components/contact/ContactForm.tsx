@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Mail, Phone, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
@@ -18,6 +18,7 @@ type ContactFormData = {
 };
 
 export default function ContactForm() {
+  const locale = useLocale();
   const t = useTranslations('contact');
   const form = useTranslations('contact.form');
   const contactSchema = z.object({
@@ -51,6 +52,7 @@ export default function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          locale,
           name: data.name,
           email: data.email,
           company: data.company,

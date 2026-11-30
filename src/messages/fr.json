@@ -198,7 +198,21 @@
       }
     },
     "metadataTitle": "Contact",
-    "metadataDescription": "Contactez Descriptor SARL pour vos projets web, marketing digital et IA."
+    "metadataDescription": "Contactez Descriptor SARL pour vos projets web, marketing digital et IA.",
+    "api": {
+      "serviceUnavailable": "Service temporairement indisponible",
+      "invalidData": "Données invalides",
+      "emailSubject": "[Descriptor SARL] Nouveau message : {subject}",
+      "emailIntro": "Nouveau message de contact via le site Descriptor SARL.",
+      "nameLabel": "Nom",
+      "emailLabel": "Email",
+      "companyLabel": "Entreprise",
+      "companyEmpty": "Non renseignée",
+      "subjectLabel": "Sujet",
+      "messageLabel": "Message",
+      "sendFailed": "Échec de l’envoi",
+      "serverError": "Erreur serveur"
+    }
   },
   "carousel": {
     "carousel": "carrousel",
