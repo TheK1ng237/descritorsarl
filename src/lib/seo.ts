@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
-export const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://descriptor-sarl.com'
-).replace(/\/+$/, '');
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://descritorsarl.vercel.app';
+
+export const BASE_URL = new URL(configuredSiteUrl).origin;
 export const SOCIAL_IMAGE = '/images/equipe-developpeurs.jpg';
 
 export function pageMetadata({
@@ -46,13 +47,28 @@ export function pageMetadata({
       type: 'website',
       locale: currentLocale === 'fr' ? 'fr_FR' : 'en_US',
       alternateLocale: [other === 'fr' ? 'fr_FR' : 'en_US'],
-      images: [{ url: imageUrl, alt: title }],
+      images: [
+        {
+          url: imageUrl,
+          width: 1400,
+          height: 933,
+          type: 'image/jpeg',
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: imageUrl, alt: title }],
+      images: [
+        {
+          url: imageUrl,
+          width: 1400,
+          height: 933,
+          alt: title,
+        },
+      ],
     },
     robots: { index: true, follow: true },
   };

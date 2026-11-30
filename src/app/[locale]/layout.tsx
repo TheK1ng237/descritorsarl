@@ -58,13 +58,28 @@ export async function generateMetadata({
       description,
       locale: isFr ? 'fr_FR' : 'en_US',
       url,
-      images: [{ url: image, alt: 'Descriptor SARL' }],
+      images: [
+        {
+          url: image,
+          width: 1400,
+          height: 933,
+          type: 'image/jpeg',
+          alt: 'Descriptor SARL',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: image, alt: 'Descriptor SARL' }],
+      images: [
+        {
+          url: image,
+          width: 1400,
+          height: 933,
+          alt: 'Descriptor SARL',
+        },
+      ],
     },
     robots: { index: true, follow: true },
   };
