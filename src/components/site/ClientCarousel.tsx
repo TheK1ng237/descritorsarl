@@ -1,19 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import type { Reference } from '@/lib/references';
-import { IllustrativePhoto } from './IllustrativePhoto';
+import type { Reference } from '@/features/api/types';
+import { CrossfadePhoto } from './CrossfadePhoto';
+
+const AUTOPLAY_DURATION_MS = 5000;
 
 const referenceImages = [
-  { src: '/images/hotel-illustration.jpg', key: 'hotel' },
-  { src: '/images/equipe-reunion.jpg', key: 'meeting' },
-  { src: '/images/equipe-developpeurs.jpg', key: 'developers' },
-  { src: '/images/atelier-numerique.jpg', key: 'workspace' },
-  { src: '/images/communication-1.jpg', key: 'interface' },
-] as const;
+  '/images/hotel-illustration.jpg',
+  '/images/equipe-reunion.jpg',
+  '/images/equipe-developpeurs.jpg',
+  '/images/atelier-numerique.jpg',
+  '/images/communication-1.jpg',
+];
 
 type ClientCarouselProps = {
   references: Reference[];
@@ -21,16 +23,22 @@ type ClientCarouselProps = {
 
 export function ClientCarousel({ references }: ClientCarouselProps) {
   const t = useTranslations('carousel');
-  const projectT = useTranslations('projects');
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
+  const [progressEpoch, setProgressEpoch] = useState(0);
   const reference = references[activeIndex];
-  const image = referenceImages[activeIndex];
+  const image = referenceImages[activeIndex % referenceImages.length];
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updatePlayback = () => setIsPlaying(!motionPreference.matches);
+    const updatePlayback = () => {
+      setIsReducedMotion(motionPreference.matches);
+      setIsPlaying(!motionPreference.matches);
+    };
 
     updatePlayback();
     motionPreference.addEventListener('change', updatePlayback);
@@ -39,25 +47,43 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
   }, []);
 
   useEffect(() => {
-    if (!isPlaying || isHovered || references.length < 2) {
+    if (!isPlaying || isHovered || isReducedMotion || references.length < 2) {
       return;
     }
 
-    const intervalId = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % references.length);
-    }, 5000);
+    let frameId = 0;
+    let startedAt = performance.now() - (progressRef.current / 100) * AUTOPLAY_DURATION_MS;
+    const updateProgress = (now: number) => {
+      const nextProgress = Math.min(100, ((now - startedAt) / AUTOPLAY_DURATION_MS) * 100);
+      if (nextProgress >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        setActiveIndex((index) => (index + 1) % references.length);
+        return;
+      }
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      frameId = window.requestAnimationFrame(updateProgress);
+    };
+    frameId = window.requestAnimationFrame(updateProgress);
 
-    return () => window.clearInterval(intervalId);
-  }, [isHovered, isPlaying, references.length]);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [activeIndex, isHovered, isPlaying, isReducedMotion, progressEpoch, references.length]);
 
   if (!reference || !image) {
     return null;
   }
 
   const showPrevious = () => {
+    progressRef.current = 0;
+    setProgress(0);
+    setProgressEpoch((epoch) => epoch + 1);
     setActiveIndex((index) => (index === 0 ? references.length - 1 : index - 1));
   };
   const showNext = () => {
+    progressRef.current = 0;
+    setProgress(0);
+    setProgressEpoch((epoch) => epoch + 1);
     setActiveIndex((index) => (index + 1) % references.length);
   };
 
@@ -68,6 +94,12 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
       aria-roledescription={t('carousel')}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsHovered(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsHovered(false);
+        }
+      }}
     >
       <div className="shell">
         <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -89,10 +121,9 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
           aria-roledescription={t('slide')}
           aria-label={`${activeIndex + 1} ${t('of')} ${references.length}`}
         >
-          <IllustrativePhoto
-            key={image.src}
-            src={image.src}
-            alt={t(`images.${image.key}`)}
+          <CrossfadePhoto
+            src={image}
+            alt={reference.name}
             caption={t('photoCaption')}
             frameClassName="aspect-[16/10]"
             sizes="(max-width: 768px) 100vw, 55vw"
@@ -100,13 +131,13 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
 
           <div aria-live="polite" aria-atomic="true">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-primary">
-              {projectT(`references.${reference.id}.kind`)}
+              {reference.kind}
             </p>
             <h3 className="mb-5 font-display text-3xl text-ink md:text-4xl">
               {reference.name}
             </h3>
             <p className="max-w-prose leading-relaxed text-ink-muted">
-              {projectT(`references.${reference.id}.detail`)}
+              {reference.detail}
             </p>
 
             <div className="mt-8 flex items-center justify-between gap-5">
@@ -117,7 +148,13 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setIsPlaying((playing) => !playing)}
+                  disabled={isReducedMotion}
+                  onClick={() => {
+                    progressRef.current = 0;
+                    setProgress(0);
+                    setProgressEpoch((epoch) => epoch + 1);
+                    setIsPlaying((playing) => !playing);
+                  }}
                   className="rounded-field border border-line p-2.5 text-ink transition-colors hover:border-primary hover:text-primary"
                   aria-label={isPlaying ? t('pauseAutoplay') : t('resumeAutoplay')}
                 >
@@ -147,13 +184,23 @@ export function ClientCarousel({ references }: ClientCarouselProps) {
                 <button
                   key={item.name}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => {
+                    progressRef.current = 0;
+                    setProgress(0);
+                    setProgressEpoch((epoch) => epoch + 1);
+                    setActiveIndex(index);
+                  }}
                   aria-label={`${t('show')} ${item.name}`}
                   aria-current={index === activeIndex ? 'true' : undefined}
-                  className={`h-1.5 flex-1 transition-colors ${
-                    index === activeIndex ? 'bg-primary' : 'bg-line hover:bg-primary/40'
-                  }`}
-                />
+                  className="relative h-1.5 flex-1 overflow-hidden bg-line transition-colors hover:bg-primary/40"
+                >
+                  {index === activeIndex && (
+                    <span
+                      className="absolute inset-y-0 left-0 bg-primary"
+                      style={{ width: `${progress}%` }}
+                    />
+                  )}
+                </button>
               ))}
             </div>
           </div>

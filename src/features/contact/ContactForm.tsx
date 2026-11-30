@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { useLocale, useTranslations } from 'next-intl';
 import { Mail, Phone, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { submitContactMessage } from './api';
 
 type ContactFormData = {
   name: string;
@@ -30,6 +31,7 @@ export default function ContactForm() {
     website: z.string().optional(),
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const {
     register,
@@ -47,27 +49,20 @@ export default function ContactForm() {
     }
 
     setStatus('loading');
+    setErrorMessage('');
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          locale,
-          name: data.name,
-          email: data.email,
-          company: data.company,
-          subject: data.subject,
-          message: data.message,
-        }),
+      await submitContactMessage({
+        locale,
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        subject: data.subject,
+        message: data.message,
       });
-
-      if (response.ok) {
-        setStatus('success');
-      } else {
-        setStatus('error');
-      }
-    } catch {
+      setStatus('success');
+    } catch (error) {
       setStatus('error');
+      setErrorMessage(error instanceof Error ? error.message : t('error'));
     }
   };
 
@@ -80,7 +75,7 @@ export default function ContactForm() {
       )}
       {status === 'error' && (
         <div className="bg-red-600/10 border border-red-600/20 text-red-600 px-4 py-3 rounded-card">
-          {t('error')}
+          {errorMessage || t('error')}
         </div>
       )}
 

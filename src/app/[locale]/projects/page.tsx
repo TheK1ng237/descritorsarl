@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
-import { references } from '@/lib/references';
 import { pageMetadata } from '@/lib/seo';
+import { getPublicReferences } from '@/features/api/public';
+
+export const dynamic = 'force-dynamic';
 
 export default async function Projects() {
   const t = await getTranslations('projects');
+  const { records: references, error } = await getPublicReferences();
 
   return (
     <main>
@@ -63,18 +66,23 @@ export default async function Projects() {
           <ul className="divide-y divide-line border-y border-line">
             {references.map((reference) => (
               <li
-                key={reference.name}
+                key={reference.id}
                 className="grid gap-3 py-6 md:grid-cols-[0.7fr_0.8fr_1.5fr] md:gap-8"
               >
                 <h3 className="font-display text-xl">{reference.name}</h3>
                 <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
-                  {t(`references.${reference.id}.kind`)}
+                  {reference.kind}
                 </p>
                 <p className="text-sm leading-relaxed text-ink-muted">
-                  {t(`references.${reference.id}.detail`)}
+                  {reference.detail}
                 </p>
               </li>
             ))}
+            {references.length === 0 && (
+              <li className="py-8 text-sm text-ink-muted">
+                {error ? t('loadError') : t('empty')}
+              </li>
+            )}
           </ul>
         </div>
       </section>

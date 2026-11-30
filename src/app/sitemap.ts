@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { BASE_URL } from '@/lib/seo';
 
-const pages = ['', '/about', '/services', '/projects', '/news', '/contact'];
+const pages = ['', '/about', '/services', '/projects', '/blog', '/contact'];
 const locales = ['fr', 'en'];
 
 export default function sitemap(): MetadataRoute.Sitemap {

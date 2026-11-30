@@ -4,7 +4,7 @@
     "about": "À propos",
     "services": "Nos services",
     "projects": "Réalisations",
-    "news": "Actualités",
+    "blog": "Blog",
     "contact": "Contact"
   },
   "cta": {
@@ -31,8 +31,11 @@
     "heroTitle": "Saisir l’opportunité du digital.",
     "heroDescription": "Depuis 2016, Descriptor conseille et accompagne les organisations dans le web, le marketing digital et l’intégration de l’intelligence artificielle à leurs activités.",
     "heroSupport": "Du conseil à la réalisation, un interlocuteur à chaque étape.",
-    "areasTitle": "Trois pôles, du conseil jusqu’à la mise en œuvre.",
+    "areasTitle": "Nos domaines d’intervention, du conseil jusqu’à la mise en œuvre.",
     "areasDescription": "Descriptor réunit le développement web, la communication digitale et l’intelligence artificielle au sein de la même agence.",
+    "resourceError": "Ce contenu ne peut pas être chargé pour le moment. Veuillez réessayer plus tard.",
+    "resourceEmpty": "Aucun service n’a encore été publié.",
+    "referencesEmpty": "Aucune référence n’a encore été publiée.",
     "departments": {
       "web": {
         "title": "Développement web",
@@ -89,6 +92,9 @@
     "title": "Nos services",
     "subtitle": "Des solutions pensées pour vos besoins numériques",
     "photoNote": "Les visuels de cette page sont des photos d’illustration sous licence Unsplash, et non des photographies de projets clients.",
+    "contactLink": "Discuter de ce besoin",
+    "empty": "Aucun service n’a encore été publié.",
+    "loadError": "Les services ne peuvent pas être chargés pour le moment. Veuillez réessayer plus tard.",
     "items": {
       "web": {
         "title": "Développement web",
@@ -131,8 +137,10 @@
     "dashboardAlt": "Ordinateur affichant un tableau de bord numérique.",
     "interfaceAlt": "Téléphone et ordinateur présentant une interface numérique.",
     "referencesTitle": "Références communiquées par Descriptor.",
+    "empty": "Aucune référence n’a encore été publiée.",
+    "loadError": "Les références ne peuvent pas être chargées pour le moment. Veuillez réessayer plus tard.",
     "metadataTitle": "Nos réalisations",
-    "metadataDescription": "Références de Descriptor SARL : Hôtel Narita, PAD, Savants Sanette, Comptoir Fermier et Voratis · Numéroshop.",
+    "metadataDescription": "Projets numériques et références sélectionnés de Descriptor SARL.",
     "references": {
       "hotelNarita": {
         "kind": "Communication digitale",
@@ -156,12 +164,15 @@
       }
     }
   },
-  "news": {
-    "title": "Actualités",
-    "subtitle": "Dernières nouvelles et publications",
-    "empty": "Aucune actualité n’a été publiée à ce jour.",
-    "metadataTitle": "Actualités",
-    "metadataDescription": "Dernières nouvelles et publications de Descriptor SARL."
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Articles, conseils et actualités de Descriptor SARL",
+    "empty": "Aucun article n’a été publié pour le moment.",
+    "loadError": "Le blog ne peut pas être chargé pour le moment. Veuillez réessayer plus tard.",
+    "readArticle": "Lire l’article",
+    "backToBlog": "Retour au blog",
+    "metadataTitle": "Blog",
+    "metadataDescription": "Articles, conseils et actualités de Descriptor SARL."
   },
   "contact": {
     "title": "Contactez-nous",

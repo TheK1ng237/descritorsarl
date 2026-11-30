@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import ContactForm from '@/components/contact/ContactForm';
+import ContactForm from '@/features/contact/ContactForm';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
 
@@ -52,14 +52,6 @@ export default async function Contact() {
                 <div className="flex gap-4">
                   <dt className="font-mono text-label w-24">{t('emailLabel')}</dt>
                   <dd className="break-all">contact@descriptor-sarl.com</dd>
-                </div>
-                <div className="flex gap-4">
-                  <dt className="font-mono text-label w-24">
-                    {t('referencesLabel')}
-                  </dt>
-                  <dd className="max-w-sm leading-relaxed">
-                    Hôtel Narita · PAD · Savants Sanette · Comptoir Fermier · Voratis · Numéroshop
-                  </dd>
                 </div>
               </dl>
             </aside>

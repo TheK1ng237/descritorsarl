@@ -8,6 +8,7 @@ import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteChrome } from '@/components/site/SiteChrome';
 import { BASE_URL, SOCIAL_IMAGE } from '@/lib/seo';
 import '../globals.css';
 
@@ -167,9 +168,9 @@ export default async function LocaleLayout({
             <a href="#contenu" className="sr-only-focusable fixed left-4 top-4 z-[100] rounded-field bg-primary px-4 py-2 text-sm font-semibold text-white">
               {a11y('skipToContent')}
             </a>
-            <SiteHeader />
-            <div id="contenu">{children}</div>
-            <SiteFooter />
+            <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
+              <div id="contenu">{children}</div>
+            </SiteChrome>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

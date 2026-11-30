@@ -4,14 +4,17 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
 import { pageMetadata } from '@/lib/seo';
+import { getPublicServices } from '@/features/api/public';
+
+export const dynamic = 'force-dynamic';
 
 export default async function Services() {
   const t = await getTranslations('services');
-
-  const services = [
-    { key: 'web', src: '/images/developpement-web.jpg', frameClassName: 'aspect-[5/4]' },
-    { key: 'communication', src: '/images/communication-2.jpg', frameClassName: 'aspect-[4/3]' },
-    { key: 'ai', src: '/images/analyse-digitale.jpg', frameClassName: 'aspect-[5/4]' },
+  const { records: services, error } = await getPublicServices();
+  const serviceImages = [
+    '/images/developpement-web.jpg',
+    '/images/communication-2.jpg',
+    '/images/analyse-digitale.jpg',
   ];
 
   return (
@@ -34,45 +37,40 @@ export default async function Services() {
           <div className="divide-y divide-line border-y border-line">
             {services.map((service, index) => (
               <article
-                key={service.key}
+                key={service.id}
                 className={`grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-16 ${
                   index % 2 === 1 ? 'lg:[&>figure]:order-2' : ''
                 }`}
               >
                 <IllustrativePhoto
-                  src={service.src}
-                  alt={t(`items.${service.key}.alt`)}
-                  frameClassName={service.frameClassName}
+                  src={serviceImages[index % serviceImages.length] ?? '/images/developpement-web.jpg'}
+                  alt={service.title}
+                  frameClassName={index % 2 ? 'aspect-[4/3]' : 'aspect-[5/4]'}
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   priority={index === 0}
                 />
                 <div>
-                  <h2 className="h2 mb-5">
-                    {t(`items.${service.key}.title`)}
-                  </h2>
+                  <h2 className="h2 mb-5">{service.title}</h2>
                   <p className="mb-7 max-w-prose leading-relaxed text-ink-muted">
-                    {t(`items.${service.key}.description`)}
+                    {service.description}
                   </p>
-                  {index === 0 && (
+                  {service.features.length > 0 && (
                     <ul className="mb-7 space-y-2 border-l-2 border-primary pl-4 text-sm text-ink-muted">
-                      <li>
-                        {t('items.web.bullets.analysis')}
-                      </li>
-                      <li>
-                        {t('items.web.bullets.interfaces')}
-                      </li>
-                      <li>
-                        {t('items.web.bullets.management')}
-                      </li>
+                      {service.features.map((feature) => <li key={feature}>{feature}</li>)}
                     </ul>
                   )}
                   <Link href="/contact" className="link-underline">
-                    {t('items.web.link')}{' '}
+                    {t('contactLink')}{' '}
                     <ChevronRight size={17} />
                   </Link>
                 </div>
               </article>
             ))}
+            {services.length === 0 && (
+              <p className="py-8 text-sm text-ink-muted">
+                {error ? t('loadError') : t('empty')}
+              </p>
+            )}
           </div>
         </div>
       </section>

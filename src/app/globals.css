@@ -132,6 +132,18 @@
   .nav-link-active {
     @apply text-ink;
   }
+
+  .blog-prose {
+    @apply text-base leading-8 text-ink-muted;
+  }
+
+  .blog-prose > p {
+    @apply mb-6;
+  }
+
+  .blog-prose strong {
+    @apply font-semibold text-ink;
+  }
 }
 
 @layer utilities {

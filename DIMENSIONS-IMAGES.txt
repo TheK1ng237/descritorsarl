@@ -1,0 +1,115 @@
+BRIEF IMAGES POUR LE SITE DESCRIPTOR SARL
+
+Bonjour,
+
+Merci de préparer les visuels ci-dessous pour le site web de Descriptor SARL.
+Les dimensions sont indiquées en pixels (largeur x hauteur).
+
+Pour les photos, privilégier des images lumineuses, professionnelles et
+naturelles. Garder les personnes et les éléments importants au centre afin
+qu'ils restent visibles même si l'image est recadrée sur téléphone.
+
+
+PHOTOS À FOURNIR
+
+1. Équipe travaillant ensemble autour d'un ordinateur
+   Où : grande image de la page d'accueil et aperçu de partage sur WhatsApp.
+   Fournir :
+   - 1600 x 1200 px, format horizontal, pour la page d'accueil
+   - 1200 x 1440 px, format vertical, pour l'affichage sur grand écran
+   - 1200 x 630 px, format horizontal, spécialement pour WhatsApp et les
+     réseaux sociaux. Ajouter le logo Descriptor SARL avec une composition
+     lisible et du texte court si souhaité.
+
+2. Développement web
+   Sujet : personne travaillant sur un site ou une application sur ordinateur.
+   Où : accueil et page Services.
+   Format : 1600 x 1280 px, presque carré.
+
+3. Communication digitale
+   Sujet : création de contenu ou gestion de réseaux sociaux.
+   Où : accueil et page Projets.
+   Fournir :
+   - 1600 x 1280 px, presque carré
+   - 1600 x 1000 px, horizontal
+
+4. Intelligence artificielle et analyse numérique
+   Sujet : utilisation d'outils numériques, tableau de bord ou analyse de
+   données, sans montrer de fausses informations lisibles à l'écran.
+   Où : accueil, Services et Projets.
+   Fournir :
+   - 1600 x 1280 px, presque carré
+   - 1600 x 1000 px, horizontal
+
+5. Formation en présentiel
+   Sujet : formateur et apprenants pendant un cours.
+   Où : accueil et page Services.
+   Fournir :
+   - 1200 x 1500 px, vertical
+   - 1920 x 1080 px, horizontal large
+
+6. Formation à distance
+   Sujet : personne participant à un cours en ligne sur ordinateur.
+   Où : page d'accueil.
+   Format : 1200 x 1600 px, vertical.
+
+7. Espace de travail
+   Sujet : espace professionnel lumineux avec table de réunion.
+   Où : page d'accueil, bandeau large.
+   Format : 1920 x 840 px, très horizontal.
+
+8. Hôtel
+   Sujet : hôtel ou établissement hôtelier, ambiance professionnelle.
+   Où : carrousel des références clients.
+   Format : 1600 x 1000 px, horizontal.
+
+9. Équipe en réunion
+   Sujet : collègues en réunion autour d'un tableau ou d'un ordinateur.
+   Où : carrousel des références.
+   Format : 1600 x 1000 px, horizontal.
+
+10. Atelier numérique
+    Sujet : atelier, réunion ou espace de travail lié au numérique.
+    Où : carrousel des références.
+    Format : 1600 x 1000 px, horizontal.
+
+11. Réseaux sociaux sur téléphone
+    Sujet : téléphone affichant une interface de réseaux sociaux.
+    Où : page Services.
+    Format : 1600 x 1200 px, horizontal.
+
+12. Équipe ou collègues au travail
+    Sujet : deux collègues échangeant autour d'un ordinateur.
+    Où : pages À propos et Projets.
+    Format : 1600 x 1200 px, horizontal.
+
+13. Formation en petit groupe
+    Sujet : petit groupe d'apprenants travaillant ensemble sur ordinateur.
+    Où : page À propos.
+    Format : 1600 x 1000 px, horizontal.
+
+14. Échange professionnel
+    Sujet : professionnels discutant d'un projet.
+    Où : page Contact.
+    Format : 1600 x 1000 px, horizontal.
+
+
+LOGO ET ICÔNES DU SITE
+
+Merci de fournir également le logo Descriptor SARL en bonne qualité,
+idéalement en fichier vectoriel SVG et en PNG transparent.
+
+Si les icônes du site doivent être redessinées ou remplacées, fournir :
+- petite icône : 32 x 32 px
+- icône pour iPhone/iPad : 180 x 180 px
+- icône pour écran Android : 512 x 512 px
+
+
+LIVRAISON
+
+- Photos : JPG ou WebP, en bonne qualité.
+- Logo : SVG et PNG transparent si possible.
+- Nommer les fichiers clairement selon leur sujet (ex. equipe-travail,
+  formation-presentiel, partage-whatsapp).
+- Prévoir une version sans texte pour les photos du site.
+- Le visuel WhatsApp est le seul qui peut intégrer du texte ou le logo.

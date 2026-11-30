@@ -29,7 +29,7 @@ export function SiteHeader() {
     { href: '/about', label: t('about') },
     { href: '/services', label: t('services') },
     { href: '/projects', label: t('projects') },
-    { href: '/news', label: t('news') },
+    { href: '/blog', label: t('blog') },
     { href: '/contact', label: t('contact') },
   ] as const;
 

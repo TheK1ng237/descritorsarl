@@ -4,7 +4,7 @@
     "about": "About",
     "services": "Our Services",
     "projects": "Projects",
-    "news": "News",
+    "blog": "Blog",
     "contact": "Contact"
   },
   "cta": {
@@ -31,8 +31,11 @@
     "heroTitle": "Make room for digital opportunity.",
     "heroDescription": "Since 2016, Descriptor has advised and supported organisations with web development, digital marketing and the integration of artificial intelligence into their work.",
     "heroSupport": "From advice to delivery, one team to guide the work at each step.",
-    "areasTitle": "Three areas of work, from advice through to delivery.",
+    "areasTitle": "Our areas of work, from advice through to delivery.",
     "areasDescription": "Descriptor brings web development, digital communication and artificial intelligence together in one consultancy.",
+    "resourceError": "This content could not be loaded right now. Please try again later.",
+    "resourceEmpty": "No services have been published yet.",
+    "referencesEmpty": "No references have been published yet.",
     "departments": {
       "web": {
         "title": "Web development",
@@ -89,6 +92,9 @@
     "title": "Our services",
     "subtitle": "Solutions shaped around your digital needs",
     "photoNote": "Photos on this page are illustrative Unsplash images, not photographs of client projects.",
+    "contactLink": "Discuss this need",
+    "empty": "No services have been published yet.",
+    "loadError": "Services could not be loaded right now. Please try again later.",
     "items": {
       "web": {
         "title": "Web development",
@@ -131,8 +137,10 @@
     "dashboardAlt": "A computer displaying a digital dashboard.",
     "interfaceAlt": "A phone and computer showing a digital interface.",
     "referencesTitle": "References shared by Descriptor.",
+    "empty": "No references have been published yet.",
+    "loadError": "References could not be loaded right now. Please try again later.",
     "metadataTitle": "Projects",
-    "metadataDescription": "Descriptor SARL references include Hôtel Narita, PAD, Savants Sanette, Comptoir Fermier and Voratis · Numéroshop.",
+    "metadataDescription": "Selected digital projects and references from Descriptor SARL.",
     "references": {
       "hotelNarita": {
         "kind": "Digital communication",
@@ -156,12 +164,15 @@
       }
     }
   },
-  "news": {
-    "title": "News",
-    "subtitle": "Latest news and publications",
-    "empty": "No news has been published yet.",
-    "metadataTitle": "News",
-    "metadataDescription": "Latest updates from Descriptor SARL."
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Articles, insights, and updates from Descriptor SARL",
+    "empty": "No articles have been published yet.",
+    "loadError": "The blog could not be loaded right now. Please try again later.",
+    "readArticle": "Read article",
+    "backToBlog": "Back to the blog",
+    "metadataTitle": "Blog",
+    "metadataDescription": "Articles, insights, and updates from Descriptor SARL."
   },
   "contact": {
     "title": "Contact us",

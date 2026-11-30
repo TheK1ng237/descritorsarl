@@ -4,19 +4,20 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { ClientCarousel } from '@/components/site/ClientCarousel';
 import { IllustrativePhoto } from '@/components/site/IllustrativePhoto';
-import { references } from '@/lib/references';
 import { pageMetadata } from '@/lib/seo';
+import { getPublicReferences, getPublicServices } from '@/features/api/public';
 
-const departments = [
-  { key: 'web', src: '/images/developpement-web.jpg' },
-  { key: 'communication', src: '/images/communication-1.jpg' },
-  { key: 'ai', src: '/images/analyse-digitale.jpg' },
-] as const;
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const t = await getTranslations('home');
   const cta = await getTranslations('cta');
   const nav = await getTranslations('nav');
+  const [serviceResult, referenceResult] = await Promise.all([
+    getPublicServices(),
+    getPublicReferences(),
+  ]);
+  const departments = serviceResult.records;
 
   return (
     <main>
@@ -62,22 +63,29 @@ export default async function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-3">
-            {departments.map((department) => (
-              <article key={department.key}>
+            {departments.map((department, index) => (
+              <article key={department.id}>
                 <IllustrativePhoto
-                  src={department.src}
-                  alt={t(`departments.${department.key}.alt`)}
+                  src={[
+                    '/images/developpement-web.jpg',
+                    '/images/communication-1.jpg',
+                    '/images/analyse-digitale.jpg',
+                  ][index % 3] ?? '/images/developpement-web.jpg'}
+                  alt={department.title}
                   frameClassName="aspect-[5/4]"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
-                <h3 className="h3 mb-3 mt-5">
-                  {t(`departments.${department.key}.title`)}
-                </h3>
+                <h3 className="h3 mb-3 mt-5">{department.title}</h3>
                 <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
-                  {t(`departments.${department.key}.description`)}
+                  {department.description}
                 </p>
               </article>
             ))}
+            {departments.length === 0 && (
+              <p className="text-sm text-ink-muted md:col-span-3">
+                {serviceResult.error ? t('resourceError') : t('resourceEmpty')}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -131,7 +139,17 @@ export default async function Home() {
         </div>
       </section>
 
-      <ClientCarousel references={references} />
+      {referenceResult.records.length > 0 ? (
+        <ClientCarousel references={referenceResult.records} />
+      ) : (
+        <section className="section border-y border-line bg-surface">
+          <div className="shell">
+            <p className="text-sm text-ink-muted">
+              {referenceResult.error ? t('resourceError') : t('referencesEmpty')}
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-line bg-primary py-16 text-white lg:py-20">
         <div className="shell grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
